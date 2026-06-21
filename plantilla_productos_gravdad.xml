@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<productos>
+  <producto>
+    <sku>GRV-001</sku>
+    <titulo>iPhone 13 128GB liberado</titulo>
+    <categoria>celulares-smartphones</categoria>
+    <precio>9800</precio>
+    <stock>10</stock>
+    <condicion>Usado garantizado</condicion>
+    <imagen>https://loremflickr.com/900/650/iphone,smartphone?lock=701</imagen>
+    <descripcion>iPhone demo para publicación en Gravdad.</descripcion>
+  </producto>
+  <producto>
+    <sku>GRV-002</sku>
+    <titulo>Laptop Lenovo ThinkPad i5</titulo>
+    <categoria>laptops</categoria>
+    <precio>7200</precio>
+    <stock>6</stock>
+    <condicion>Nuevo</condicion>
+    <imagen>https://loremflickr.com/900/650/laptop,computer?lock=702</imagen>
+    <descripcion>Laptop demo para publicación en Gravdad.</descripcion>
+  </producto>
+</productos>

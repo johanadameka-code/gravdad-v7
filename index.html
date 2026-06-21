@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gravdad | Publicar productos por XML</title>
+  <meta name="description" content="Página individual de Gravdad para publicar productos mediante archivo XML y seleccionar categoría de venta." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <div class="topbar">
+    <span>🚚 Envíos nacionales</span>
+    <span>🛡️ Vendedores verificados</span>
+    <span>💳 Pagos seguros</span>
+    <span>💰 Comisión automática por venta</span>
+  </div>
+
+  <header class="main-header">
+    <a href="#inicio" class="logo-wrap" aria-label="Inicio Gravdad">
+      <img src="assets/gravdad-logo.png" alt="Gravdad" />
+    </a>
+
+    <form class="search-bar" id="searchForm">
+      <input id="searchInput" type="search" placeholder="Buscar productos, marcas, vendedores o categorías..." />
+      <button type="submit">Buscar</button>
+    </form>
+
+    <nav class="header-nav">
+      <div class="mega-wrapper">
+        <button class="mega-trigger" type="button">Categorías ▾</button>
+        <div class="mega-menu">
+          <div class="mega-left">
+            <button class="mega-tab active" data-panel="tecnologia" type="button">Tecnología</button>
+            <button class="mega-tab" data-panel="computacion" type="button">Computación</button>
+            <button class="mega-tab" data-panel="electronica" type="button">Electrónica</button>
+            <button class="mega-tab" data-panel="audio-video" type="button">Audio y video</button>
+            <button class="mega-tab" data-panel="electrodomesticos" type="button">Electrodomésticos</button>
+            <button class="mega-tab" data-panel="hogar-muebles" type="button">Hogar y muebles</button>
+            <button class="mega-tab" data-panel="moda" type="button">Moda</button>
+            <button class="mega-tab" data-panel="deportes" type="button">Deportes</button>
+            <button class="mega-tab" data-panel="herramientas" type="button">Herramientas</button>
+            <button class="mega-tab" data-panel="construccion" type="button">Construcción</button>
+            <button class="mega-tab" data-panel="juguetes" type="button">Juguetes</button>
+            <button class="mega-tab" data-panel="belleza" type="button">Belleza</button>
+            <button class="mega-tab" data-panel="bebes" type="button">Bebés</button>
+            <button class="mega-tab" data-panel="vehiculos" type="button">Vehículos</button>
+          </div>
+          <div class="mega-right" id="megaRight"></div>
+        </div>
+      </div>
+
+      <a href="#xml-panel">Subir XML</a>
+      <a href="#sell-category">Categoría para vender</a>
+      <a href="#preview">Vista previa</a>
+      <a href="#registro" class="register-nav">Registro</a>
+      <button type="button" class="cart-button">🛒 <span id="cartCount">0</span></button>
+    </nav>
+  </header>
+
+  <main id="inicio">
+    <section class="hero-mini">
+      <video class="hero-video" autoplay muted loop playsinline poster="assets/gravdad-dark-banner.jpg">
+        <source src="assets/gravdad-banner-video.mp4" type="video/mp4" />
+      </video>
+      <div class="hero-video-overlay"></div>
+
+      <div class="hero-mini-content">
+        <p class="kicker">Página individual de vendedor</p>
+        <h1>Publicar productos con archivo XML</h1>
+        <p>Esta pantalla queda limpia para trabajar solo con carga de plantilla XML, selección de categoría de venta y vista previa de productos.</p>
+      </div>
+    </section>
+
+    <section class="publish-only-layout" id="xml-panel">
+      <div class="upload-card card">
+        <div class="section-heading">
+          <p class="kicker">Plantilla XML</p>
+          <h2>Subir productos por archivo XML</h2>
+          <p class="muted">Descarga la plantilla, llena tus productos y vuelve a subir el archivo para revisar la vista previa antes de publicarlos.</p>
+        </div>
+
+        <div class="upload-actions">
+          <button type="button" id="downloadTemplate" class="btn primary">Descargar plantilla XML</button>
+          <label class="file-button">
+            Subir archivo XML
+            <input id="xmlFile" type="file" accept=".xml,text/xml,application/xml" />
+          </label>
+        </div>
+
+        <div class="xml-example">
+          <h3>Formato esperado</h3>
+          <pre><code>&lt;productos&gt;
+  &lt;producto&gt;
+    &lt;sku&gt;SKU-001&lt;/sku&gt;
+    &lt;titulo&gt;iPhone 13 128GB&lt;/titulo&gt;
+    &lt;categoria&gt;celulares-smartphones&lt;/categoria&gt;
+    &lt;precio&gt;9800&lt;/precio&gt;
+    &lt;stock&gt;10&lt;/stock&gt;
+    &lt;condicion&gt;Nuevo&lt;/condicion&gt;
+    &lt;imagen&gt;https://...&lt;/imagen&gt;
+    &lt;descripcion&gt;Producto demo&lt;/descripcion&gt;
+  &lt;/producto&gt;
+&lt;/productos&gt;</code></pre>
+        </div>
+
+        <div class="status-box" id="xmlStatus">Todavía no has subido ningún XML.</div>
+      </div>
+
+      <div class="sell-card card" id="sell-category">
+        <div class="section-heading">
+          <p class="kicker">Qué categoría vender</p>
+          <h2>Selecciona dónde vender</h2>
+          <p class="muted">Este botón despliega un menú igual al de categorías, pero enfocado en elegir la categoría donde el vendedor publicará.</p>
+        </div>
+
+        <div class="sell-dropdown">
+          <button type="button" class="sell-trigger" id="sellTrigger">
+            Elegir categoría para vender ▾
+          </button>
+
+          <div class="sell-menu" id="sellMenu">
+            <div class="sell-left">
+            <button class="sell-tab active" data-sell-panel="tecnologia" type="button">Tecnología</button>
+            <button class="sell-tab" data-sell-panel="computacion" type="button">Computación</button>
+            <button class="sell-tab" data-sell-panel="electronica" type="button">Electrónica</button>
+            <button class="sell-tab" data-sell-panel="audio-video" type="button">Audio y video</button>
+            <button class="sell-tab" data-sell-panel="electrodomesticos" type="button">Electrodomésticos</button>
+            <button class="sell-tab" data-sell-panel="hogar-muebles" type="button">Hogar y muebles</button>
+            <button class="sell-tab" data-sell-panel="moda" type="button">Moda</button>
+            <button class="sell-tab" data-sell-panel="deportes" type="button">Deportes</button>
+            <button class="sell-tab" data-sell-panel="herramientas" type="button">Herramientas</button>
+            <button class="sell-tab" data-sell-panel="construccion" type="button">Construcción</button>
+            <button class="sell-tab" data-sell-panel="juguetes" type="button">Juguetes</button>
+            <button class="sell-tab" data-sell-panel="belleza" type="button">Belleza</button>
+            <button class="sell-tab" data-sell-panel="bebes" type="button">Bebés</button>
+            <button class="sell-tab" data-sell-panel="vehiculos" type="button">Vehículos</button>
+            </div>
+            <div class="sell-right" id="sellRight"></div>
+          </div>
+        </div>
+
+        <div class="selected-category-box">
+          <span>Categoría seleccionada</span>
+          <strong id="selectedCategoryText">Ninguna</strong>
+          <small id="selectedCategorySlug">Selecciona una opción del menú.</small>
+        </div>
+
+        <form class="seller-mini-form" id="registro">
+          <h3>Datos rápidos del vendedor</h3>
+          <input id="sellerName" placeholder="Nombre del vendedor o tienda" />
+          <input id="sellerPhone" placeholder="WhatsApp o correo" />
+          <button type="button" id="saveSeller">Guardar datos demo</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="preview-section card" id="preview">
+      <div class="section-head">
+        <div>
+          <p class="kicker">Vista previa</p>
+          <h2>Productos detectados del XML</h2>
+        </div>
+        <button type="button" class="btn dark" id="publishProducts">Publicar productos demo</button>
+      </div>
+
+      <div class="preview-table-wrap">
+        <table class="preview-table">
+          <thead>
+            <tr>
+              <th>SKU</th>
+              <th>Título</th>
+              <th>Categoría</th>
+              <th>Precio</th>
+              <th>Stock</th>
+              <th>Condición</th>
+            </tr>
+          </thead>
+          <tbody id="previewBody">
+            <tr>
+              <td colspan="6" class="empty">Sube un XML para ver productos aquí.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div>
+      <strong>Gravdad</strong>
+      <p>Página individual para publicar productos por XML.</p>
+    </div>
+    <div class="footer-links">
+      <a href="#xml-panel">Subir XML</a>
+      <a href="#sell-category">Categoría para vender</a>
+      <a href="#preview">Vista previa</a>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast">Acción realizada</div>
+  <script src="app.js"></script>
+</body>
+</html>
